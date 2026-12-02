@@ -3113,6 +3113,170 @@
    "kategori": [
     "Kredi/Finansman"
    ]
+  },
+  {
+   "firmaYasiMaxYil": null,
+   "calisanMin": null,
+   "calisanMax": null,
+   "oranMin": null,
+   "ustLimitTL": null,
+   "yillik": false,
+   "tahminiAcilis": null,
+   "sonKontrol": "2026-12-02",
+   "dogrulandi": false,
+   "ortaklik": null,
+   "sektor": [
+    "Tümü"
+   ],
+   "olcek": [
+    "Mikro",
+    "Küçük",
+    "Orta"
+   ],
+   "bolge": [
+    "Adana",
+    "Adıyaman",
+    "Ankara",
+    "Bursa",
+    "Elazığ",
+    "Gaziantep",
+    "Hatay",
+    "İstanbul",
+    "İzmir",
+    "Kahramanmaraş",
+    "Kayseri",
+    "Kilis",
+    "Kocaeli",
+    "Konya",
+    "Malatya",
+    "Mersin",
+    "Osmaniye",
+    "Şanlıurfa"
+   ],
+   "anahtar": [
+    "ENHANCER",
+    "ICMPD"
+   ],
+   "destekTuru": [
+    "Hibe"
+   ],
+   "id": "enhancer-pro-girisimcilik",
+   "kurum": "AB + ICMPD + Kalkınma Ajansları GM (Sanayi ve Teknoloji Bakanlığı)",
+   "ad": "ENHANCER PRO Girişimcilik Hibe Programı",
+   "kategori": [
+    "Girişimcilik",
+    "AB"
+   ],
+   "ihtiyac": [
+    "Girişim kurma",
+    "İstihdam",
+    "Makine/ekipman yatırımı"
+   ],
+   "hedefKitle": [
+    "Girişimci",
+    "KOBİ",
+    "Kooperatif"
+   ],
+   "oranMax": null,
+   "ustLimitDoviz": {
+    "tutar": 3000000,
+    "birim": "EUR",
+    "not": "çağrı toplam bütçesi 3 milyon"
+   },
+   "basvuru": {
+    "tip": "Çağrı",
+    "acilis": null,
+    "kapanis": "2026-06-19"
+   },
+   "gecmisCagrilar": [
+    {
+     "yil": 2026,
+     "kapanis": "2026-06-19",
+     "not": "3 milyon EUR; 18 il; Türk vatandaşları, geçici ve uluslararası koruma altındakiler"
+    }
+   ],
+   "digerSartlar": "Türk vatandaşları ile geçici koruma ve uluslararası koruma altındaki girişimciler; yalnızca 18 il; proje başına tutar ve destek oranı haberlerde yok; ENHANCER PRO Aralık 2028'e kadar sürüyor, yeni çağrılar beklenebilir; son başvuru yılı haberde yazmıyor, teyit edilmeli",
+   "kaynak": "https://www.ekonomim.com/ekonomi/3-milyon-euroluk-enhancer-pro-girisimcilik-hibe-programi-icin-basvuru-sureci-basladi-haberi-896254"
+  },
+  {
+   "firmaYasiMaxYil": null,
+   "calisanMin": null,
+   "calisanMax": null,
+   "oranMin": null,
+   "ustLimitTL": null,
+   "yillik": false,
+   "tahminiAcilis": null,
+   "sonKontrol": "2026-12-02",
+   "dogrulandi": false,
+   "ortaklik": null,
+   "sektor": [
+    "Tümü"
+   ],
+   "olcek": [],
+   "bolge": [
+    "Adana",
+    "Adıyaman",
+    "Ankara",
+    "Bursa",
+    "Elazığ",
+    "Gaziantep",
+    "Hatay",
+    "İstanbul",
+    "İzmir",
+    "Kahramanmaraş",
+    "Kayseri",
+    "Kilis",
+    "Kocaeli",
+    "Konya",
+    "Malatya",
+    "Mersin",
+    "Osmaniye",
+    "Şanlıurfa"
+   ],
+   "anahtar": [
+    "ENHANCER",
+    "ICMPD"
+   ],
+   "destekTuru": [
+    "Hibe"
+   ],
+   "id": "enhancer-pro-okt",
+   "kurum": "AB + ICMPD + Kalkınma Ajansları GM (Sanayi ve Teknoloji Bakanlığı)",
+   "ad": "ENHANCER PRO Ortak Kullanım Tesisleri Hibe Programı",
+   "kategori": [
+    "AB",
+    "Altyapı"
+   ],
+   "ihtiyac": [
+    "Kurumsal kapasite geliştirme",
+    "Makine/ekipman yatırımı",
+    "Sosyal proje/toplumsal fayda",
+    "İstihdam"
+   ],
+   "hedefKitle": [
+    "STK",
+    "Üniversite/araştırmacı"
+   ],
+   "oranMax": 90,
+   "ustLimitDoviz": {
+    "tutar": 200000,
+    "birim": "EUR",
+    "not": "proje başına 150.000–200.000"
+   },
+   "basvuru": {
+    "tip": "Çağrı",
+    "acilis": "2026-01-16",
+    "kapanis": "2026-04-03"
+   },
+   "gecmisCagrilar": [
+    {
+     "yil": 2026,
+     "kapanis": "2026-04-03",
+     "not": "11 milyon EUR; 5 Kasım 2026'da sonuçlandı, 17 ilde 58 kuruma yaklaşık 604 milyon TL; sözleşmeler Aralık 2026"
+    }
+   ],
+   "digerSartlar": "Başvuru sahipleri: ticaret ve sanayi odaları, borsalar, esnaf odaları, belediyeler, OSB'ler, TEKMER, teknoparklar, teknoloji transfer ofisleri, üniversiteler; ortak kullanım tesisi kurulumu; yalnızca 18 il; bütçenin %90'ına kadar hibe",
+   "kaynak": "https://www.ekonomist.com.tr/ekonomi-haberleri/en-yuksek-hibe-istanbul-ve-ankara-ya-enhancer-pro-sonuclari-aciklandi-80597"
   }
  ]
 }
