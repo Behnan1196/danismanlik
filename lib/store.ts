@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import seed from "./programlar.json";
-import type { Musteri, Program, Takipler } from "./types";
+import type { Musteri, Program, Soru, Takipler } from "./types";
 
-export type Data = { programs: Program[]; clients: Musteri[]; tracks: Takipler };
+export type Data = { programs: Program[]; clients: Musteri[]; tracks: Takipler; sorular: Soru[] };
 
 export interface Store {
   mode: "supabase" | "demo";
@@ -12,6 +12,8 @@ export interface Store {
   setTrack(clientId: string, programId: string, asama: string | null): Promise<void>;
   saveProgram(p: Program): Promise<Program>;
   deleteProgram(id: string): Promise<void>;
+  saveSoru(s: Omit<Soru, "id" | "olusturuldu"> & { id?: string }): Promise<Soru>;
+  deleteSoru(id: string): Promise<void>;
 }
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -33,18 +35,22 @@ export const supabaseStore: Store = {
   mode: "supabase",
   async load() {
     const sb = supabase();
-    const [p, c, t] = await Promise.all([
+    const [p, c, t, q] = await Promise.all([
       sb.from("programlar").select("id, veri"),
       sb.from("musteriler").select("id, veri").order("olusturuldu"),
       sb.from("takipler").select("musteri_id, program_id, asama"),
+      sb.from("sorular").select("*").order("olusturuldu", { ascending: false }).limit(200),
     ]);
     fail(p.error); fail(c.error); fail(t.error);
+    // sorular tablosu henüz kurulmadıysa (04_sorular.sql) uygulama yine çalışsın
+    const sorular: Soru[] = q.error ? [] : q.data!.map(soruRow);
     const tracks: Takipler = {};
     for (const r of t.data!) (tracks[r.musteri_id] ||= {})[r.program_id] = r.asama;
     return {
       programs: p.data!.map((r) => ({ ...r.veri, id: r.id }) as Program),
       clients: c.data!.map((r) => ({ ...r.veri, id: r.id }) as Musteri),
       tracks,
+      sorular,
     };
   },
   async saveClient(c) {
@@ -80,7 +86,25 @@ export const supabaseStore: Store = {
     const { error } = await supabase().from("programlar").delete().eq("id", id);
     fail(error);
   },
+  async saveSoru(q) {
+    const row = { soru: q.soru, arayan: q.arayan, iletisim: q.iletisim, referans: q.referans, profil: q.profil, oneriler: q.oneriler, musteri_id: q.musteriId };
+    const sb = supabase();
+    const res = q.id
+      ? await sb.from("sorular").update(row).eq("id", q.id).select("*").single()
+      : await sb.from("sorular").insert(row).select("*").single();
+    fail(res.error);
+    return soruRow(res.data);
+  },
+  async deleteSoru(id) {
+    const { error } = await supabase().from("sorular").delete().eq("id", id);
+    fail(error);
+  },
 };
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function soruRow(r: any): Soru {
+  return { id: r.id, soru: r.soru, arayan: r.arayan ?? "", iletisim: r.iletisim ?? "", referans: r.referans ?? "", profil: r.profil, oneriler: r.oneriler ?? [], musteriId: r.musteri_id, olusturan: r.olusturan, olusturuldu: r.olusturuldu };
+}
 
 /* ---------- Demo (yalnızca bu tarayıcı) ---------- */
 const KEY = "danismanlik-demo-v1";
@@ -92,9 +116,9 @@ const SAMPLE_CLIENTS: Musteri[] = [
 function readDemo(): Data {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s && Array.isArray(s.clients)) return s;
+    if (s && Array.isArray(s.clients)) return { sorular: [], ...s };
   } catch {}
-  return { programs: structuredClone((seed as { programlar: Program[] }).programlar), clients: structuredClone(SAMPLE_CLIENTS), tracks: {} };
+  return { programs: structuredClone((seed as { programlar: Program[] }).programlar), clients: structuredClone(SAMPLE_CLIENTS), tracks: {}, sorular: [] };
 }
 function writeDemo(d: Data) {
   try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
@@ -130,6 +154,19 @@ export const demoStore: Store = {
   async deleteProgram(id) {
     const d = readDemo();
     d.programs = d.programs.filter((x) => x.id !== id);
+    writeDemo(d);
+  },
+  async saveSoru(q) {
+    const d = readDemo();
+    const old = q.id ? d.sorular.find((x) => x.id === q.id) : undefined;
+    const rec: Soru = { ...q, id: q.id || "s" + Date.now(), olusturuldu: old?.olusturuldu || new Date().toISOString(), olusturan: "demo" };
+    d.sorular = old ? d.sorular.map((x) => (x.id === rec.id ? rec : x)) : [rec, ...d.sorular];
+    writeDemo(d);
+    return rec;
+  },
+  async deleteSoru(id) {
+    const d = readDemo();
+    d.sorular = d.sorular.filter((x) => x.id !== id);
     writeDemo(d);
   },
 };

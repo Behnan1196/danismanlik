@@ -59,3 +59,17 @@ export type Musteri = {
 
 /** musteriId -> programId -> aşama */
 export type Takipler = Record<string, Record<string, string>>;
+
+/** Hızlı soru kaydı: telefonla gelen ilk talep */
+export type Soru = {
+  id: string;
+  soru: string;
+  arayan: string;
+  iletisim: string;
+  referans: string;
+  profil: { tur: string; olcek: string; sektor: string; il: string; yatirimTL: number | null; ihtiyaclar: string[]; kurulusYili?: number | null; calisan?: number | null };
+  oneriler: string[]; // ilk programların id'leri
+  musteriId: string | null;
+  olusturan?: string | null;
+  olusturuldu: string;
+};

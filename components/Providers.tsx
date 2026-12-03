@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { isDemo, store, supabase, type Data } from "@/lib/store";
-import type { Musteri, Program } from "@/lib/types";
+import type { Musteri, Program, Soru } from "@/lib/types";
 import Login from "./Login";
 
 type Ctx = Data & {
@@ -16,6 +16,8 @@ type Ctx = Data & {
   setTrack(cid: string, pid: string, asama: string | null): Promise<void>;
   saveProgram(p: Program): Promise<void>;
   deleteProgram(id: string): Promise<void>;
+  saveSoru(q: Omit<Soru, "id" | "olusturuldu"> & { id?: string }): Promise<Soru>;
+  deleteSoru(id: string): Promise<void>;
   signOut(): Promise<void>;
 };
 
@@ -129,6 +131,15 @@ export default function Providers({ children }: { children: ReactNode }) {
     async deleteProgram(id) {
       await run(() => store.deleteProgram(id));
       setData((d) => d && { ...d, programs: d.programs.filter((x) => x.id !== id) });
+    },
+    async saveSoru(q) {
+      const rec = await run(() => store.saveSoru(q));
+      setData((d) => d && { ...d, sorular: d.sorular.some((x) => x.id === rec.id) ? d.sorular.map((x) => (x.id === rec.id ? rec : x)) : [rec, ...d.sorular] });
+      return rec;
+    },
+    async deleteSoru(id) {
+      await run(() => store.deleteSoru(id));
+      setData((d) => d && { ...d, sorular: d.sorular.filter((x) => x.id !== id) });
     },
     async signOut() {
       if (!isDemo) await supabase().auth.signOut();

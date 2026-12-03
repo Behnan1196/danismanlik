@@ -4,6 +4,7 @@ Müşterileri devlet desteği, hibe ve kredi programlarıyla eşleştiren ekip u
 Next.js 16 + Supabase + Vercel; telefonda ana ekrana eklenebilir.
 
 ## Ekranlar
+- **Hızlı soru** (`/soru`): telefondaki ilk soruyu yaz ("Konya'da sucuk fabrikası kurmak istiyor"); sözlük il, sektör, ihtiyaç ve tutarı çıkarır, bilinmeyen bilgiler elemez, "arayana sorulacaklar" listesine düşer. Soru kaydedilir ve müşteriye dönüştürülebilir. Yeni kelimeler `lib/sozluk.ts` içindeki KURALLAR listesine eklenir.
 - **Eşleştirme** (`/`): müşteri seç, uygun programları puana göre sırala, programı takibe al.
 - **Müşteriler** (`/musteriler`): ekle, düzenle, sil; takipteki programlar.
 - **Katalog** (`/katalog`): filtrele, program ayrıntısı, program ekle/düzenle/sil.
@@ -14,7 +15,7 @@ Puan: ihtiyaç uyumu 50 · başvuru zamanı 20 · destek tutarı 20 · sektör/b
 
 ### 1. Supabase
 1. **SQL Editor**'de `supabase/01_sema.sql` dosyasının içeriğini çalıştırın (tablolar ve güvenlik kuralları).
-2. Aynı yerde `supabase/02_programlar.sql` dosyasını çalıştırın (59 program).
+2. Aynı yerde `supabase/02_programlar.sql` (programlar) ve `supabase/04_sorular.sql` (hızlı soru kayıtları) dosyalarını çalıştırın.
 3. **Authentication > Users > Add user > Create new user**: her ekip üyesi için e-posta ve şifre girin, "Auto Confirm User" işaretli olsun.
 4. SQL Editor'de ekibi ekleyin (yalnızca bu listedeki e-postalar veriyi görür):
    ```sql

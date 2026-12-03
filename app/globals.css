@@ -69,7 +69,7 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; b
 @media (max-width: 700px) {
   :root { --tabbar-h: 60px; }
   .topnav { display: none; }
-  .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .tabbar a { height: var(--tabbar-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; color: var(--muted); text-decoration: none; font-weight: 500; }
   .tabbar a[aria-current="page"] { color: var(--accent); }
   .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -152,3 +152,20 @@ form.cf fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 1
 .sticky-acts { position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); background: var(--bg); padding-block: 10px; z-index: 4; }
 @media (max-width: 520px) { form.cf { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Hızlı soru */
+.quick-grid { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .quick-grid { grid-template-columns: 1fr; } }
+.quick textarea { width: 100%; resize: vertical; }
+.qprof { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.qprof label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); min-width: 0; }
+.qprof .full { grid-column: 1 / -1; }
+select.unknown { color: var(--muted); border-style: dashed; }
+.btn-chip { border: 1px solid var(--line); cursor: pointer; font: inherit; font-size: 13px; padding: 5px 10px; text-align: left; white-space: normal; }
+.btn-chip.acc { border-color: transparent; }
+.asklist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.qcard { padding: 12px 14px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+.qcard .score b { font-size: 20px; }
+.qtitle { color: var(--ink); font-weight: 600; text-decoration: none; }
+.qlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.qitem { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }

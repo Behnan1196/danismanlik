@@ -88,18 +88,27 @@ export function oranTxt(p: Program) {
 
 export type Eval =
   | { ok: false; reasons: string[] }
-  | { ok: true; total: number; parts: { sIht: number; sZam: number; sTut: number; sOz: number }; ortak: string[]; st: Status; warns: string[] };
+  | { ok: true; total: number; parts: { sIht: number; sZam: number; sTut: number; sOz: number }; ortak: string[]; st: Status; warns: string[]; sor: string[] };
 
-export function evaluate(c: Musteri, p: Program): Eval {
+/**
+ * bilinmeyen: hızlı soruda henüz bilinmeyen müşteri alanları. Bu alanlardaki şartlar
+ * programı elemez, "arayana sorulacaklar" listesine (sor) yazılır.
+ */
+export function evaluate(c: Musteri, p: Program, bilinmeyen?: Set<string>): Eval {
   const reasons: string[] = [];
-  if (!p.hedefKitle.includes(c.tur)) reasons.push("Hedef kitle: " + p.hedefKitle.join(", "));
-  if (p.olcek.length && !ORG_TYPES.includes(c.tur) && !p.olcek.includes(c.olcek)) reasons.push("Ölçek: " + p.olcek.join(", "));
-  if (!p.sektor.includes("Tümü") && !p.sektor.includes(c.sektor)) reasons.push("Sektör: " + p.sektor.join(", "));
-  if (!p.bolge.includes("Tüm Türkiye") && !p.bolge.includes(c.il)) reasons.push("Bölge: " + p.bolge.join(", "));
+  const sor: string[] = [];
+  const check = (alan: string, gecti: boolean, metin: string) => {
+    if (gecti) return;
+    if (bilinmeyen?.has(alan)) sor.push(metin); else reasons.push(metin);
+  };
+  check("tur", p.hedefKitle.includes(c.tur), "Hedef kitle: " + p.hedefKitle.join(", "));
+  check("olcek", !p.olcek.length || ORG_TYPES.includes(c.tur) || p.olcek.includes(c.olcek), "Ölçek: " + p.olcek.join(", "));
+  check("sektor", p.sektor.includes("Tümü") || p.sektor.includes(c.sektor), "Sektör: " + p.sektor.join(", "));
+  check("il", p.bolge.includes("Tüm Türkiye") || p.bolge.includes(c.il), "Bölge: " + (p.bolge.length > 6 ? p.bolge.length + " il (" + p.bolge.slice(0, 5).join(", ") + "…)" : p.bolge.join(", ")));
   const yas = YEAR() - Number(c.kurulusYili || YEAR());
-  if (p.firmaYasiMaxYil != null && yas > p.firmaYasiMaxYil) reasons.push("Firma yaşı en fazla " + p.firmaYasiMaxYil + " yıl (müşteri " + yas + " yıl)");
-  if (p.calisanMin != null && c.calisan < p.calisanMin) reasons.push("En az " + p.calisanMin + " çalışan");
-  if (p.calisanMax != null && c.calisan > p.calisanMax) reasons.push("En fazla " + p.calisanMax + " çalışan");
+  if (p.firmaYasiMaxYil != null) check("kurulusYili", yas <= p.firmaYasiMaxYil, "Firma yaşı en fazla " + p.firmaYasiMaxYil + " yıl" + (bilinmeyen?.has("kurulusYili") ? "" : " (müşteri " + yas + " yıl)"));
+  if (p.calisanMin != null) check("calisan", c.calisan >= p.calisanMin, "En az " + p.calisanMin + " çalışan");
+  if (p.calisanMax != null) check("calisan", c.calisan <= p.calisanMax, "En fazla " + p.calisanMax + " çalışan");
   if (reasons.length) return { ok: false, reasons };
 
   const ortak = p.ihtiyac.filter((x) => c.ihtiyaclar.includes(x));
@@ -128,7 +137,7 @@ export function evaluate(c: Musteri, p: Program): Eval {
         ? "Üst limit döviz cinsinden (" + p.ustLimitDoviz.not + " " + p.ustLimitDoviz.birim + "); tutar puanı verilmedi."
         : "Üst limit bilinmiyor; tutar puanı verilmedi.",
     );
-  return { ok: true, total: sIht + sZam + sTut + sOz, parts: { sIht, sZam, sTut, sOz }, ortak, st, warns };
+  return { ok: true, total: sIht + sZam + sTut + sOz, parts: { sIht, sZam, sTut, sOz }, ortak, st, warns, sor };
 }
 
 export function emptyClient(): Omit<Musteri, "id"> {
