@@ -1,5 +1,5 @@
 {
- "surum": "2026-12-02",
+ "surum": "2026-12-10",
  "not": "Başlangıç kataloğu. dogrulandi=false olan kayıtlarda oran/limit resmi metinden teyit edilmedi. Alanlar 'Destek programı veri modeli' dokümanına göre.",
  "programlar": [
   {
@@ -3277,6 +3277,68 @@
    ],
    "digerSartlar": "Başvuru sahipleri: ticaret ve sanayi odaları, borsalar, esnaf odaları, belediyeler, OSB'ler, TEKMER, teknoparklar, teknoloji transfer ofisleri, üniversiteler; ortak kullanım tesisi kurulumu; yalnızca 18 il; bütçenin %90'ına kadar hibe",
    "kaynak": "https://www.ekonomist.com.tr/ekonomi-haberleri/en-yuksek-hibe-istanbul-ve-ankara-ya-enhancer-pro-sonuclari-aciklandi-80597"
+  },
+  {
+   "id": "hamle-elektronik-makine-yz-2026",
+   "kurum": "Sanayi ve Teknoloji Bakanlığı (Teknoloji Hamlesi Programı)",
+   "ad": "HAMLE – Elektronik, Makine ve Yapay Zekâ Teknolojileri Çağrısı",
+   "kategori": [
+    "Yatırım",
+    "Ar-Ge/Yenilik",
+    "Kredi/Finansman"
+   ],
+   "ihtiyac": [
+    "Ar-Ge ve ürün geliştirme",
+    "Makine/ekipman yatırımı",
+    "Finansmana erişim",
+    "İstihdam",
+    "Dijitalleşme"
+   ],
+   "destekTuru": [
+    "Hibe",
+    "Faiz desteği"
+   ],
+   "hedefKitle": [
+    "KOBİ",
+    "Büyük işletme"
+   ],
+   "olcek": [
+    "Küçük",
+    "Orta",
+    "Büyük"
+   ],
+   "sektor": [
+    "İmalat",
+    "Yazılım/Bilişim"
+   ],
+   "bolge": [
+    "Tüm Türkiye"
+   ],
+   "firmaYasiMaxYil": null,
+   "calisanMin": null,
+   "calisanMax": null,
+   "oranMin": 25,
+   "oranMax": 25,
+   "ustLimitTL": null,
+   "ustLimitDoviz": null,
+   "basvuru": {
+    "tip": "Çağrı",
+    "acilis": "2026-12-08",
+    "kapanis": "2027-04-09"
+   },
+   "yillik": false,
+   "tahminiAcilis": null,
+   "gecmisCagrilar": [],
+   "digerSartlar": "ÖN BAŞVURU SON TARİHİ 12 Şubat 2027, kesin başvuru 9 Nisan 2027. Kapsam: 781 ürün (GTİP) ve 195 yenilikçi teknoloji alanı; ürün–GTİP eşleştirmesi, yetkilendirme ve fizibilite erken hazırlanmalı. Asgari proje büyüklüğü 40 milyon TL (salt yazılım projelerinde 15 milyon TL). Destekler: TÜBİTAK Ar-Ge hibesi, makine ve teçhizata %25 hibe, yatırım kredilerine faiz/kâr payı desteği, KOBİ'lere KOSGEB personel ve bağımsız değerlendirme desteği. Üst limit açıklanmadı; çağrı metninden teyit edilmeli.",
+   "kaynak": "https://hamle.gov.tr/",
+   "sonKontrol": "2026-12-10",
+   "dogrulandi": false,
+   "anahtar": [
+    "HAMLE",
+    "Teknoloji Hamlesi",
+    "TÜBİTAK"
+   ],
+   "ortaklik": null
   }
  ]
 }
