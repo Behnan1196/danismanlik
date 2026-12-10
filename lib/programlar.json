@@ -3296,7 +3296,9 @@
    ],
    "destekTuru": [
     "Hibe",
-    "Faiz desteği"
+    "Faiz desteği",
+    "Vergi/SGK indirimi",
+    "Geri ödemeli destek"
    ],
    "hedefKitle": [
     "KOBİ",
@@ -3318,8 +3320,8 @@
    "calisanMin": null,
    "calisanMax": null,
    "oranMin": 25,
-   "oranMax": 25,
-   "ustLimitTL": null,
+   "oranMax": 75,
+   "ustLimitTL": 301000000,
    "ustLimitDoviz": null,
    "basvuru": {
     "tip": "Çağrı",
@@ -3329,7 +3331,7 @@
    "yillik": false,
    "tahminiAcilis": null,
    "gecmisCagrilar": [],
-   "digerSartlar": "ÖN BAŞVURU SON TARİHİ 12 Şubat 2027 (23:59), kesin başvuru 9 Nisan 2027; proje komisyonu ön değerlendirmesi 21 Mayıs 2027, Bağımsız Değerlendirme Raporu son yükleme 2 Temmuz 2027. Sadece Türkiye'de yerleşik sermaye şirketleri (şahıs şirketi/STK başvuramaz). Başvuru hamle.gov.tr Program Portali'nden; ön başvurunun onayı için firma (ve varsa Ar-Ge yüklenicisi) adına e-imza+KEP ile yetkilendirme tamamlanmış olmalı (E-TUYS yetkisi olan tekrar yapmaz). Ürün, çağrının Öncelikli Ürün Listesi'ndeki GTİP kodlarından (2024 tanımı) birine sahip olmalı ve/veya yenilikçi teknoloji alanına girmeli (duyuruda 781 ürün, 195 teknoloji alanı). Asgari proje büyüklüğü (Ar-Ge + üretim yatırımı) 40 milyon TL, varsa Ar-Ge bileşeni en az 5 milyon TL; salt yazılım projelerinde 15 milyon TL. Proje sonunda harcama bu asgariden az olamaz. Destekler: TÜBİTAK Ar-Ge desteği (en fazla 24 ay, gerekirse 36 aya uzar; üniversite/Ar-Ge yüklenicisi ile ortaklı yapılabilir, FSMH protokolü gerekir); KOBİ'lere KOSGEB Stratejik Ürün Destek Programı ile personel ve bağımsız değerlendirme desteği (en fazla 24 ay); üretim yatırımı için 9903 sayılı Karar kapsamında Teknoloji Hamlesi teşvik belgesi veya büyüklük yeterse 2016/9495 Proje Bazlı Teşvik (duyuruya göre makine-teçhizata %25 hibe, kredi faiz/kâr payı desteği; oranlar çağrı sayfasında değil, Karar/Tebliğ'de). Kesin başvuruda Proje Fizibilitesi + Fizibilite Veri Dosyası zorunlu. Bakanlığın atadığı bağımsız danışmanlık firmasının raporu için ücret yatırımcıya ait: KOBİ 250.000 TL+KDV, büyük işletme 350.000 TL+KDV (rapor yüklenince 7 gün içinde ödenmezse başvuru reddedilir). Ürünü satın alacak/teknik yönlendirecek proje paydaşı ile iş birliği bekleniyor (niyet mektubu veya uzlaşı protokolü puan getirir). Değer zincirinde birden çok firmanın 'proje grubu' başvurusu mümkün. Komite eşiği 70 puan. Üst limit çağrıda belirtilmemiş. İletişim: hamle@sanayi.gov.tr",
+   "digerSartlar": "ÖN BAŞVURU SON TARİHİ 12 Şubat 2027 (23:59), kesin başvuru 9 Nisan 2027; proje komisyonu ön değerlendirmesi 21 Mayıs 2027, Bağımsız Değerlendirme Raporu son yükleme 2 Temmuz 2027. Sadece Türkiye'de yerleşik sermaye şirketleri (şahıs şirketi/STK başvuramaz). Başvuru hamle.gov.tr Program Portali'nden; ön başvurunun onayı için firma (ve varsa Ar-Ge yüklenicisi) adına e-imza+KEP ile yetkilendirme tamamlanmış olmalı (E-TUYS yetkisi olan tekrar yapmaz). Ürün, çağrının Öncelikli Ürün Listesi'ndeki GTİP kodlarından (2024 tanımı) birine sahip olmalı ve/veya yenilikçi teknoloji alanına girmeli (duyuruda 781 ürün, 195 teknoloji alanı). Asgari proje büyüklüğü (Ar-Ge + üretim yatırımı) 40 milyon TL, varsa Ar-Ge bileşeni en az 5 milyon TL; salt yazılım projelerinde 15 milyon TL. Proje sonunda harcama bu asgariden az olamaz. Destekler (hamle.gov.tr Destek Kapsamı tablosu): TÜBİTAK Ar-Ge desteği: Ar-Ge harcamalarının KOBİ'lerde %75'i (en fazla 20 milyon TL), diğer firmalarda %50'si (en fazla 40 milyon TL); en fazla 24 ay, gerekirse 36 aya uzar; Ar-Ge yüklenicisi ile ortaklı yapılabilir, FSMH protokolü gerekir. Yatırım kısmı (9903 Teknoloji Hamlesi teşvik belgesi): KDV istisnası, gümrük muafiyeti, vergi indirimi (yatırıma katkı %50, vergi indirim oranı %60), sigorta primi işveren hissesi desteği (6. bölgede 12 yıl, diğerlerinde 8 yıl), 6. bölgede 10 yıl sigorta primi desteği, yatırım yeri tahsisi. Faiz/kâr payı desteği VEYA makine desteği (ikisi birlikte alınamaz): faiz desteği TCMB 1 haftalık repo faizinin %40'ı, en fazla 301 milyon TL ve yatırımın %20'si; makine desteği %25 hibe, en fazla 301 milyon TL ve yatırımın %15'i. Büyük yatırımlarda 2016/9495 Proje Bazlı teşvik: vergi indirimi yatırıma katkı %200 / indirim %100, 10 yıl sigorta primi işveren hissesi desteği (brüt ücret üzerinden), 10 yıla kadar limitsiz faiz desteği, enerji giderinin yarısı 10 yıl, nitelikli personel (20 x brüt asgari ücret, 5 yıl), sermaye desteği, kamu alım garantisi (makine desteği yok). KOSGEB (KOBİ'ler, en fazla 24 ay): yeni personel gideri desteği %80, geri ödemeli, üst limit 10 milyon TL; bağımsız değerlendirme desteği geri ödemesiz, üst limit 150.000 TL. Kesin başvuruda Proje Fizibilitesi + Fizibilite Veri Dosyası zorunlu. Bakanlığın atadığı bağımsız danışmanlık firmasının raporu için ücret yatırımcıya ait: KOBİ 250.000 TL+KDV, büyük işletme 350.000 TL+KDV (rapor yüklenince 7 gün içinde ödenmezse başvuru reddedilir; KOBİ'lerde KOSGEB 150.000 TL'ye kadar karşılar, Ar-Ge desteği alan büyük firmalarda TÜBİTAK karşılar). Ürünü satın alacak/teknik yönlendirecek proje paydaşı ile iş birliği bekleniyor (niyet mektubu veya uzlaşı protokolü puan getirir). Değer zincirinde birden çok firmanın 'proje grubu' başvurusu mümkün. Komite eşiği 70 puan. Proje toplamı için üst limit yok; 301 milyon TL faiz/makine desteği tavanıdır. İletişim: hamle@sanayi.gov.tr",
    "kaynak": "https://www.hamle.gov.tr/Home/CagriPlani#emyz",
    "sonKontrol": "2026-12-10",
    "dogrulandi": true,
