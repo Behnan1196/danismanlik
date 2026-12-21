@@ -2393,16 +2393,16 @@
    "firmaYasiMaxYil": null,
    "calisanMin": null,
    "calisanMax": null,
-   "oranMin": 50,
+   "oranMin": 60,
    "oranMax": 75,
    "ustLimitTL": null,
    "ustLimitDoviz": {
-    "tutar": 3000000,
+    "tutar": 500000,
     "birim": "EUR",
-    "not": "proje 5.000–3.000.000"
+    "not": "13. çağrı (302): proje 5.000–500.000 €; diğer tedbirlerin çağrılarında üst limit farklı (3.000.000 €'ya kadar)"
    },
-   "sonKontrol": "2026-12-01",
-   "dogrulandi": true,
+   "sonKontrol": "2026-12-21",
+   "dogrulandi": false,
    "ortaklik": null,
    "id": "ab-ipard-iii",
    "kurum": "AB – IPARD III (TKDK)",
@@ -2425,13 +2425,13 @@
    ],
    "basvuru": {
     "tip": "Çağrı",
-    "acilis": "2026-07-28",
-    "kapanis": "2026-09-07"
+    "acilis": "2027-01-12",
+    "kapanis": "2027-02-19"
    },
    "yillik": true,
-   "tahminiAcilis": "2027-04-01",
-   "digerSartlar": "81 il; 40 yaş altı ve kadın girişimcilere ek oran/puan; tedbirler: tarımsal işletmeler, işleme ve pazarlama, çeşitlendirme ve iş geliştirme (kırsal turizm dahil), kırsal kamu altyapısı (büyükşehir hariç yerel yönetimler); 2027 takvimi henüz yayımlanmadı",
-   "kaynak": "https://www.milliyet.com.tr/7555564",
+   "tahminiAcilis": null,
+   "digerSartlar": "13. ÇAĞRI (ilan 18.12.2026): yalnızca 302 Çiftlik Faaliyetlerinin Çeşitlendirilmesi ve İş Geliştirme. Açık alt tedbirler: 302-1 bitkisel ürün işleme/paketleme, 302-2-2 bal ve arı ürünleri işleme/paketleme, 302-3 zanaatkârlık ve katma değerli ürünler, 302-5 su ürünleri yetiştiriciliği, 302-6 makine parkları, 302-7 yenilenebilir enerji. Kırsal turizm (302-4), arıcılık üretimi ve açık alanda bitkisel üretim bu çağrıda YOK. Başvuru 12.01.2027 09:00'da başlar; online sistem 12.02.2027 18:00'de kapanır; paketin il koordinatörlüğüne son teslimi 19.02.2027 18:00. Bütçe 52 milyon €, 81 il. Hibe %60, genç ve organik sertifikalı çiftçiye %70, bazı kalemlerde +10 puan (azami %75). Rehber: Başvuru Çağrı Rehberi 302 v13.0. Oran ve limitler rehberden teyit edilmeli.",
+   "kaynak": "https://www.tkdk.gov.tr/Duyuru/ipard-iii-programi-on-ucuncu-basvuru-cagri-ilani-yayimlandi-13232",
    "anahtar": [
     "IPARD",
     "TKDK"
